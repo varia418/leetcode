@@ -4,21 +4,26 @@ from typing import List
 class Solution:
     def reverseVowels(self, s: str) -> str:
         vowels = ['a', 'e', 'i', 'o', 'u']
-        vowelIndices = []
+        s_list = list(s)
+        l, r = 0, len(s) - 1
 
-        for i in range(len(s)):
-            if s[i].lower() in vowels:
-                vowelIndices.append(i)
+        while l < r:
+            while s[l].lower() not in vowels and l < r:
+                l += 1
 
-        if len(vowelIndices) == 0:
-            return s
+            while s[r].lower() not in vowels and r > l:
+                r -= 1
 
-        ans = s
-        l = len(vowelIndices) - 1
-        for i in range(len(vowelIndices)):
-            ans = ans[:vowelIndices[i]] + s[vowelIndices[l-i]] + ans[vowelIndices[i] + 1:]
+            if l == r:
+                return ''.join(s_list)
 
-        return ans
+            c = s_list[l]
+            s_list[l] = s_list[r]
+            s_list[r] = c
+            l += 1
+            r -= 1
+
+        return ''.join(s_list)
 
 
-print(Solution().reverseVowels("IceCreAm"))
+print(Solution().reverseVowels("ai"))
